@@ -1,6 +1,8 @@
 package s55_9713.t_07.omar_waleed.controllers;
 
+import s55_9713.t_07.omar_waleed.models.Note;
 import s55_9713.t_07.omar_waleed.models.User;
+import s55_9713.t_07.omar_waleed.services.NoteService;
 import s55_9713.t_07.omar_waleed.services.UserService;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,9 +13,11 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    private final NoteService noteService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, NoteService noteService) {
         this.userService = userService;
+        this.noteService = noteService;
     }
 
     @GetMapping
@@ -39,6 +43,11 @@ public class UserController {
     @DeleteMapping("/{id}")
     public void deleteUser(@PathVariable String id) {
         userService.deleteUser(id);
+    }
+
+    @GetMapping("/{id}/notes")
+    public List<Note> getUserNotes(@PathVariable String id) {
+        return noteService.getNotesByUserId(id);
     }
 
     @GetMapping("/search")
