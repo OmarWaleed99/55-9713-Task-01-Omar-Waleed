@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1",
+    "title": "Meeting Notes",
+    "content": "Discuss project requirements with the team",
+    "userId": "1",
+    "createdAt": "2024-01-20T11:00:00"
+  },
+  {
+    "id": "2",
+    "title": "Shopping List",
+    "content": "Buy groceries for the week",
+    "userId": "2",
+    "createdAt": "2024-02-25T16:30:00"
+  },
+  {
+    "id": "3",
+    "title": "Study Plan",
+    "content": "Prepare for the final exams",
+    "userId": "1",
+    "createdAt": "2024-03-15T08:00:00"
+  }
+]
